@@ -1,0 +1,37 @@
+<html>
+    <head>
+        <title>Subjects and marks</title>
+    </head>
+    <body>
+        <p id="total"></p>
+        <br>
+        <p id="average"></p>
+        <br>
+        <p id="grade"></p>
+        <br>
+        <script>
+                var maths=parseInt(prompt("Enter maths marks"));
+                var english=parseInt(prompt("Enter english marks"));
+                var social=parseInt(prompt("Enter social marks"));
+                var science=parseInt(prompt("Enter science marks"));
+                var hindi=parseInt(prompt("Enter hindi marks"));
+                var total= maths+english+social+science+hindi;
+                var avg=total/5;
+                var grade=""
+                if (avg>=90) {
+                    grade="O";
+                } else if (avg>=75) {
+                    grade="A+";
+                } else if (avg>=60) {
+                    grade="A";
+                } else if (avg>=50) {
+                    grade="B";
+                } else {
+                    grade="F";
+                }
+                document.getElementById("total").innerHTML="the total marks are"+total;
+                document.getElementById("average").innerHTML="the average is "+ avg;
+                document.getElementById("grade").innerHTML="the grade is "+grade;              
+        </script>
+    </body>
+</html>

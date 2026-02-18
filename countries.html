@@ -1,0 +1,70 @@
+<html>
+    <head>
+        <title>Countries selection</title>
+            <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+        }
+        h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        select {
+            font-size: 18px;
+            font-style: bold;
+        }
+        #result {
+            font-size: 22px;
+            font-style: bold;
+            color: #27ae60;
+        }
+    </style>
+    </head>
+    <body>
+        <select id="countries" onchange="showCapital()">
+        <option value="">Select a country</option>
+        <option value="india">INDIA</option>
+        <option value="usa">USA</option>
+        <option value="japan">JAPAN</option>
+        <option value="russia">RUSSIA</option>
+        <option value="germany">GERMANY</option>
+        </select>
+        <p id="result"></p>
+        <script>
+            function showCapital(){
+                var country=document.getElementById("countries").value;
+                var capital="";
+                switch (country){
+                    case "india":
+                        capital="New Delhi";
+                        break;
+                    case "usa":
+                        capital= "Washington DC";
+                        break;
+                    case "japan":
+                        capital="Tokyo";
+                        break;
+                    case "russia":
+                        capital="Moscow";
+                        break;
+                    case "germany":
+                        capital="Berlin";
+                        break;
+                    default :
+                        capital="";
+                }
+            if(capital!=="") {
+                document.getElementById("result").innerHTML="Capital: " + capital;
+            } else {
+                document.getElementById("result").innerHTML= "";
+            }
+        }
+        </script>
+    </body>
+</html>
+
+
+
+
+

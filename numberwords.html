@@ -1,0 +1,36 @@
+<html>
+<head>
+    <title>Number to words</title>
+</head>
+<body>
+    <h3>Enter a number</h3>
+    <input type="text" id="num" maxlength="3">
+    <button onclick="convert()">Convert</button>
+    <p id="output"></p>
+    <script>
+        function convert() {
+            var n=document.getElementById("num").value;
+            n =parseInt(n);
+            var one= ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine"];
+            var teen =["Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen", "Sixteen","Seventeen","Eighteen","Nineteen"];
+            var tens =["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+            var word="";
+            if (n==0) {
+                word= "Zero";
+            }
+            if (n>=100) {
+                word+=one[Math.floor(n/100)]+"Hundred ";
+                n=n%100;
+            }
+            if (n>=10&&n<=19) {
+                word +=teen[n-10];
+            }
+            else {
+                word+=tens[Math.floor(n/10)] + " ";
+                word+=one[n%10];
+            }
+            document.getElementById("output").innerHTML=word;
+        }
+    </script>
+</body>
+</html>
